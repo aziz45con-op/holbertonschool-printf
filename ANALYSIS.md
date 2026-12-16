@@ -1,0 +1,1 @@
+# Individual Technical Analysis
