@@ -73,3 +73,20 @@ int sample_variadic_wrapper(const char *fmt, ...)
     va_end(args);
     return (0);
 }
+#include <unistd.h>
+#include <stddef.h>
+
+int print_str_safe(const char *s, int *count)
+{
+    const char *target = (s != NULL) ? s : "(null)";
+    size_t i = 0;
+
+    while (target[i] != '\0')
+    {
+        if (write(1, &target[i], 1) < 0)
+            return (-1);
+        (*count)++;
+        i++;
+    }
+    return (0);
+}
